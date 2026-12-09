@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["###"], "key": {"#": {"item": "chuchuan:lan_leaf"}}, "result": {"id": "chuchuan:lan_mat", "count": 1}}

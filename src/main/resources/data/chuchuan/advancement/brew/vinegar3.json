@@ -1,0 +1,1 @@
+{"criteria":{"x":{"trigger":"chuchuan:brew_vinegar3"}},"display":{"icon":{"id":"chuchuan:zhi_cu"},"title":"酿酒坛坛好酿醋","description":"一次酿出三瓶醋","frame":"task","show_toast":true,"announce_to_chat":true},"parent":"chuchuan:chuchuan"}

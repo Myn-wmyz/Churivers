@@ -1,0 +1,1 @@
+{"criteria":{"x":{"trigger":"chuchuan:hebo_sacrifice"}},"display":{"icon":{"id":"chuchuan:hebo_plate"},"title":"河伯之佑","description":"完成一次河伯祭","frame":"task","show_toast":true,"announce_to_chat":true},"parent":"chuchuan:chuchuan"}

@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["GLG", "PHP", "BBB"], "key": {"G": {"item": "chuchuan:gui_wood"}, "L": {"item": "chuchuan:lan_mat"}, "P": {"item": "minecraft:paper"}, "H": {"item": "minecraft:heart_of_the_sea"}, "B": {"item": "minecraft:bamboo_planks"}}, "result": {"id": "chuchuan:hebo_plate", "count": 1}}

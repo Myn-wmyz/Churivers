@@ -57,6 +57,16 @@ public final class ModBlocks {
             props -> new FlowerBlock(MobEffects.WATER_BREATHING, 6.0f, props),
             BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY));
 
+    /** 桂木 / 桂木板：桂树系列占位方块（桂树本体后续阶段实装） */
+    public static final DeferredBlock<Block> GUI_WOOD = BLOCKS.registerSimpleBlock("gui_wood",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG));
+    public static final DeferredBlock<Block> GUI_PLANKS = BLOCKS.registerSimpleBlock("gui_planks",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS));
+
+    /** 河伯供盘：河伯祭祭坛（设计文档 5.1 章，交互逻辑见 HeboAltarEvents） */
+    public static final DeferredBlock<Block> HEBO_PLATE = BLOCKS.registerSimpleBlock("hebo_plate",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.CHISELED_QUARTZ_BLOCK));
+
     /** 糯米作物：7 游戏日成熟，骨粉可催熟（4 个阶段），掉落见战利品表 */
     public static final DeferredBlock<RiceCropBlock> RICE_CROP = BLOCKS.registerBlock("rice_crop",
             RiceCropBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT));

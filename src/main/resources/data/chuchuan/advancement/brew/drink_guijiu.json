@@ -1,0 +1,1 @@
+{"criteria":{"x":{"trigger":"minecraft:consume_item","conditions":{"item":{"items":"chuchuan:gui_jiu"}}}},"display":{"icon":{"id":"chuchuan:gui_jiu"},"title":"烈酒入喉","description":"饮下一瓶桂酒","frame":"task","show_toast":true,"announce_to_chat":true},"parent":"chuchuan:chuchuan"}

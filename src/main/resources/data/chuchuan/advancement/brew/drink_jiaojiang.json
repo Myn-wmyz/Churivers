@@ -1,0 +1,1 @@
+{"criteria":{"x":{"trigger":"minecraft:consume_item","conditions":{"item":{"items":"chuchuan:jiao_jiang"}}}},"display":{"icon":{"id":"chuchuan:jiao_jiang"},"title":"欲死欲仙","description":"饮下一碗椒浆","frame":"task","show_toast":true,"announce_to_chat":true},"parent":"chuchuan:chuchuan"}

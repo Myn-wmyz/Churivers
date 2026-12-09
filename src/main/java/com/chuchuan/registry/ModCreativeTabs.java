@@ -56,6 +56,16 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.QU.get());
                         output.accept(ModItems.HUA_QU.get());
                         output.accept(ModItems.GUI_QU.get());
+                        // 饮品（阶段2 酿造）
+                        output.accept(ModItems.ZHI_JIU.get());
+                        output.accept(ModItems.ZHI_CU.get());
+                        output.accept(ModItems.HUA_JIU.get());
+                        output.accept(ModItems.HUA_CU.get());
+                        output.accept(ModItems.GUI_JIU.get());
+                        output.accept(ModItems.GUI_CU.get());
+                        output.accept(ModItems.GUI_JIANG.get());
+                        output.accept(ModItems.HUA_JIANG.get());
+                        output.accept(ModItems.JIAO_JIANG.get());
                         // 粽子
                         output.accept(ModItems.ZONGZI_RAW_RICE.get());
                         output.accept(ModItems.ZONGZI_COOKED_RICE.get());
@@ -69,6 +79,11 @@ public final class ModCreativeTabs {
                         // 配饰与乐器
                         output.accept(ModItems.PEIYU.get());
                         output.accept(ModItems.DONGXIAO.get());
+                        // 祭坛与材料（阶段2）
+                        output.accept(ModItems.LAN_MAT.get());
+                        output.accept(ModBlocks.GUI_WOOD.get());
+                        output.accept(ModBlocks.GUI_PLANKS.get());
+                        output.accept(ModBlocks.HEBO_PLATE.get());
                     })
                     .build());
 }

@@ -8,6 +8,8 @@ import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.function.Supplier;
+
 import static com.chuchuan.ChuchuanMod.MOD_ID;
 
 /**
@@ -48,6 +50,50 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> MIWU_ITEM = ITEMS.registerSimpleBlockItem("miwu", ModBlocks.MIWU, new Item.Properties());
     public static final DeferredItem<BlockItem> DI_ITEM = ITEMS.registerSimpleBlockItem("di", ModBlocks.DI, new Item.Properties());
     public static final DeferredItem<BlockItem> HUICAO_ITEM = ITEMS.registerSimpleBlockItem("huicao", ModBlocks.HUICAO, new Item.Properties());
+
+    // ---------- 阶段2 方块物品 ----------
+    public static final DeferredItem<BlockItem> GUI_WOOD_ITEM = ITEMS.registerSimpleBlockItem("gui_wood", ModBlocks.GUI_WOOD, new Item.Properties());
+    public static final DeferredItem<BlockItem> GUI_PLANKS_ITEM = ITEMS.registerSimpleBlockItem("gui_planks", ModBlocks.GUI_PLANKS, new Item.Properties());
+    public static final DeferredItem<BlockItem> HEBO_PLATE_ITEM = ITEMS.registerSimpleBlockItem("hebo_plate", ModBlocks.HEBO_PLATE, new Item.Properties());
+
+    // ---------- 酿造饮品（设计文档 6.2 章，时长单位 tick；60min=72000 6min=7200 180s=3600 15s=300 120s=2400 150s=3000） ----------
+    /** 旨酒：伤害吸收Ⅳ 60 分钟 + 反胃 15 秒 */
+    public static final DeferredItem<Item> ZHI_JIU = drink("zhi_jiu",
+            () -> new MobEffectInstance(MobEffects.ABSORPTION, 72000, 3),
+            () -> new MobEffectInstance(MobEffects.CONFUSION, 300, 0));
+    /** 旨醋：伤害吸收Ⅲ 6 分钟 + 饥饿 6 分钟 */
+    public static final DeferredItem<Item> ZHI_CU = drink("zhi_cu",
+            () -> new MobEffectInstance(MobEffects.ABSORPTION, 7200, 2),
+            () -> new MobEffectInstance(MobEffects.HUNGER, 7200, 0));
+    /** 花酒：夜视Ⅰ 60 分钟 + 反胃 15 秒 */
+    public static final DeferredItem<Item> HUA_JIU = drink("hua_jiu",
+            () -> new MobEffectInstance(MobEffects.NIGHT_VISION, 72000, 0),
+            () -> new MobEffectInstance(MobEffects.CONFUSION, 300, 0));
+    /** 花醋：夜视Ⅲ 60 分钟 + 饥饿 */
+    public static final DeferredItem<Item> HUA_CU = drink("hua_cu",
+            () -> new MobEffectInstance(MobEffects.NIGHT_VISION, 72000, 2),
+            () -> new MobEffectInstance(MobEffects.HUNGER, 72000, 0));
+    /** 桂酒：急迫Ⅱ 60 分钟 + 反胃 180 秒 */
+    public static final DeferredItem<Item> GUI_JIU = drink("gui_jiu",
+            () -> new MobEffectInstance(MobEffects.DIG_SPEED, 72000, 1),
+            () -> new MobEffectInstance(MobEffects.CONFUSION, 3600, 0));
+    /** 桂醋：效率Ⅱ 60 分钟 + 饥饿 */
+    public static final DeferredItem<Item> GUI_CU = drink("gui_cu",
+            () -> new MobEffectInstance(MobEffects.DIG_SPEED, 72000, 1),
+            () -> new MobEffectInstance(MobEffects.HUNGER, 72000, 0));
+    /** 桂浆：效率Ⅲ 60 分钟 */
+    public static final DeferredItem<Item> GUI_JIANG = drink("gui_jiang",
+            () -> new MobEffectInstance(MobEffects.DIG_SPEED, 72000, 2));
+    /** 花浆：夜视Ⅰ 60 分钟 */
+    public static final DeferredItem<Item> HUA_JIANG = drink("hua_jiang",
+            () -> new MobEffectInstance(MobEffects.NIGHT_VISION, 72000, 0));
+    /** 椒浆：生命恢复Ⅴ 120 秒 + 反胃Ⅰ 150 秒 */
+    public static final DeferredItem<Item> JIAO_JIANG = drink("jiao_jiang",
+            () -> new MobEffectInstance(MobEffects.REGENERATION, 2400, 4),
+            () -> new MobEffectInstance(MobEffects.CONFUSION, 3000, 0));
+
+    /** 兰席：兰叶×3 编制（祭坛占位材料，设计文档 4/5 章） */
+    public static final DeferredItem<Item> LAN_MAT = ITEMS.registerSimpleItem("lan_mat");
 
     // ---------- 植物产物 ----------
     public static final DeferredItem<Item> LAN_LEAF = ITEMS.registerSimpleItem("lan_leaf");
@@ -110,4 +156,13 @@ public final class ModItems {
     // ---------- 配饰与乐器 ----------
     public static final DeferredItem<Item> PEIYU = ITEMS.registerSimpleItem("peiyu");
     public static final DeferredItem<Item> DONGXIAO = ITEMS.registerSimpleItem("dongxiao");
+
+    /** 饮品注册辅助：可食用的饮品（占位：食用动画代替饮用动画） */
+    private static DeferredItem<Item> drink(String name, Supplier<MobEffectInstance>... effects) {
+        FoodProperties.Builder food = new FoodProperties.Builder().nutrition(1).saturationModifier(0.1f);
+        for (Supplier<MobEffectInstance> effect : effects) {
+            food.effect(effect, 1.0f);
+        }
+        return ITEMS.register(name, () -> new Item(new Item.Properties().food(food.build())));
+    }
 }

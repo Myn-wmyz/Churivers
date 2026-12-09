@@ -1,0 +1,1 @@
+{"criteria":{"x":{"trigger":"chuchuan:brew_wine3"}},"display":{"icon":{"id":"chuchuan:zhi_jiu"},"title":"酿酒坛坛好","description":"一次酿出三瓶酒","frame":"task","show_toast":true,"announce_to_chat":true},"parent":"chuchuan:chuchuan"}

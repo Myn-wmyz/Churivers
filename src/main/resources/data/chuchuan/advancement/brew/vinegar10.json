@@ -1,0 +1,1 @@
+{"criteria":{"x":{"trigger":"chuchuan:vinegar_10"}},"display":{"icon":{"id":"chuchuan:gui_cu"},"title":"酿醋坛坛香","description":"累计饮下十瓶醋","frame":"task","show_toast":true,"announce_to_chat":true},"parent":"chuchuan:chuchuan"}

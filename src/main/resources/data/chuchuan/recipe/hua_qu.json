@@ -1,1 +1,1 @@
-{"type": "minecraft:crafting_shapeless", "ingredients": [{"item": "minecraft:poppy"}, {"item": "minecraft:poppy"}, {"item": "minecraft:poppy"}, {"item": "minecraft:poppy"}, {"item": "chuchuan:qu"}], "result": {"id": "chuchuan:hua_qu", "count": 1}}
+{"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"tag": "minecraft:small_flowers"}, {"tag": "minecraft:small_flowers"}, {"tag": "minecraft:small_flowers"}, {"tag": "minecraft:small_flowers"}, {"item": "chuchuan:qu"}], "result": {"id": "chuchuan:hua_qu", "count": 1}}

@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["##", "##"], "key": {"#": {"item": "chuchuan:gui_leaf"}}, "result": {"id": "chuchuan:gui_wood", "count": 1}}

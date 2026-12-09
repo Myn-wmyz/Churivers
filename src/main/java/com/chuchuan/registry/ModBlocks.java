@@ -57,9 +57,11 @@ public final class ModBlocks {
             props -> new FlowerBlock(MobEffects.WATER_BREATHING, 6.0f, props),
             BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY));
 
-    /** 桂木 / 桂木板：桂树系列占位方块（桂树本体后续阶段实装） */
+    /** 桂木 / 桂木板：桂树系列占位方块（桂树本体后续阶段实装）
+     *  注意：不可用 ofFullCopy(OAK_LOG)——原木的偏移函数读取 AXIS 属性，
+     *  普通 Block 没有该属性，构造 BlockState 时直接崩溃（2026-12-09 已踩坑）。 */
     public static final DeferredBlock<Block> GUI_WOOD = BLOCKS.registerSimpleBlock("gui_wood",
-            BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG));
+            BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.WOOD));
     public static final DeferredBlock<Block> GUI_PLANKS = BLOCKS.registerSimpleBlock("gui_planks",
             BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS));
 

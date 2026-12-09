@@ -87,6 +87,9 @@ public final class ModCreativeTabs {
                         // 东君祭结构（阶段3）
                         output.accept(ModItems.JADE_BLOCK_ITEM.get());
                         output.accept(ModItems.XIA_BLOCK_ITEM.get());
+                        // 山鬼祭（阶段3）
+                        output.accept(ModItems.SHANGUI_PLATE_ITEM.get());
+                        output.accept(ModItems.SHANGUI_SHOES.get());
                     })
                     .build());
 }

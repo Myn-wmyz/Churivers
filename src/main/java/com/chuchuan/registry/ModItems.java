@@ -104,6 +104,10 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> JADE_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("jade_block", ModBlocks.JADE_BLOCK, new Item.Properties());
     public static final DeferredItem<BlockItem> XIA_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("xia_block", ModBlocks.XIA_BLOCK, new Item.Properties());
 
+    /** 山鬼供盘（方块物品）与山屐（5.3 章：累计祭祀 1000 次后 50% 获得） */
+    public static final DeferredItem<BlockItem> SHANGUI_PLATE_ITEM = ITEMS.registerSimpleBlockItem("shangui_plate", ModBlocks.SHANGUI_PLATE, new Item.Properties());
+    public static final DeferredItem<Item> SHANGUI_SHOES = ITEMS.registerSimpleItem("shangui_shoes");
+
     // ---------- 植物产物 ----------
     public static final DeferredItem<Item> LAN_LEAF = ITEMS.registerSimpleItem("lan_leaf");
     public static final DeferredItem<Item> GUI_FLOWER = ITEMS.registerSimpleItem("gui_flower");

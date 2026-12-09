@@ -33,4 +33,12 @@ public final class ModAttachments {
     /** 东君祭累计次数（烈日熔金需 15 次；18 次后触发离东/湮星抽奖） */
     public static final Supplier<AttachmentType<Integer>> DONGJUN_COUNT = ATTACHMENTS.register("dongjun_count",
             () -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build());
+
+    /** 东君祭已获得神器位掩码：1=离东、2=湮星（每人各限一次） */
+    public static final Supplier<AttachmentType<Integer>> DONGJUN_GOT = ATTACHMENTS.register("dongjun_got",
+            () -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build());
+
+    /** 山鬼祭累计次数（每满 1000 次触发山屐判定） */
+    public static final Supplier<AttachmentType<Integer>> SHANGUI_COUNT = ATTACHMENTS.register("shangui_count",
+            () -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build());
 }

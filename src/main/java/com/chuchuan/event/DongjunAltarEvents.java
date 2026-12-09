@@ -24,7 +24,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 import java.util.concurrent.ThreadLocalRandom;
@@ -41,10 +41,10 @@ import static com.chuchuan.ChuchuanMod.MOD_ID;
  *   兰 萤 兰 兰 烈 兰
  *   玉 萤 烈 烈 烈 玉
  *   瑕 玉 兰 兰 玉 瑕
- * 空手右击结构中任意兰席起祭，消耗：生牛肉、生羊肉、生猪肉、桂酒各一。
+ * 空手右击结构中任意兰席起祭，消耗：生牛肉、生羊肉、生猪肉各 16，桂酒 1。
  * 每次：抗火Ⅰ、生命恢复 +Ⅰ（上限Ⅳ）、力量 +Ⅰ（上限Ⅶ）、声望 +4（待声望系统）。
- * 累计 15 次得【烈日熔金】，且攻击可使防火敌人着火（占位实现）。
- * 累计 18 次后：每次 5% 得离东、1% 得湮星（占位物品）。
+ * 累计 15 次得【烈日熔金】，且造成伤害时点燃目标（占位实现）。
+ * 累计 18 次后：每次 5% 得离东、1% 得湮星（占位物品，每人各限一次）。
  * TODO：声望 +4；离东/湮星为占位物品，真身见设计文档 9.8/7 章；火焰穿透伤害待属性系统。
  */
 @EventBusSubscriber(modid = MOD_ID)
@@ -105,38 +105,50 @@ public final class DongjunAltarEvents {
             return;
         }
         if (!consumeOfferings(player)) {
-            player.sendSystemMessage(Component.literal("祭品不齐：需生牛肉、生羊肉、生猪肉、桂酒各一（置于背包）。"));
+            player.sendSystemMessage(Component.literal("祭品不齐：需生牛肉、生羊肉、生猪肉各 16，桂酒 1（置于背包）。"));
             return;
         }
         performRitual((ServerLevel) level, (ServerPlayer) player);
     }
 
-    /** 祭品：兰1=牛肉、兰2=羊肉、兰3=猪肉、兰4=桂酒（各消耗 1）。
+    /** 祭品：兰1=牛肉、兰2=羊肉、兰3=猪肉（各 16）、兰4=桂酒（1）。
      *  注意：Inventory.clearOrCountMatchingItems 的 Container 参数不可传 null
      *  （其实现会直接解引用，且语义是"移入容器"而非删除），故手动缩容。 */
+    private static final int MEAT_OFFERING = 16;
+
     private static boolean consumeOfferings(Player player) {
-        Item[] offerings = {Items.BEEF, Items.MUTTON, Items.PORKCHOP, ModItems.GUI_JIU.get()};
+        Item[] offerings = {Items.BEEF, Items.MUTTON, Items.PORKCHOP};
         for (Item item : offerings) {
-            if (player.getInventory().countItem(item) < 1) {
+            if (player.getInventory().countItem(item) < MEAT_OFFERING) {
                 return false;
             }
         }
-        for (Item item : offerings) {
-            consumeOne(player, item);
+        if (player.getInventory().countItem(ModItems.GUI_JIU.get()) < 1) {
+            return false;
         }
+        for (Item item : offerings) {
+            consumeSome(player, item, MEAT_OFFERING);
+        }
+        consumeSome(player, ModItems.GUI_JIU.get(), 1);
         return true;
     }
 
-    private static void consumeOne(Player player, Item item) {
+    private static void consumeSome(Player player, Item item, int count) {
         var inventory = player.getInventory();
+        int left = count;
         for (ItemStack stack : inventory.items) {
             if (stack.is(item)) {
-                stack.shrink(1);
-                return;
+                int take = Math.min(stack.getCount(), left);
+                stack.shrink(take);
+                left -= take;
+                if (left <= 0) {
+                    return;
+                }
             }
         }
-        if (inventory.offhand.get(0).is(item)) {
-            inventory.offhand.get(0).shrink(1);
+        ItemStack off = inventory.offhand.get(0);
+        if (off.is(item)) {
+            off.shrink(Math.min(off.getCount(), left));
         }
     }
 
@@ -160,11 +172,14 @@ public final class DongjunAltarEvents {
         }
         if (count >= 18) {
             ThreadLocalRandom rand = ThreadLocalRandom.current();
-            if (rand.nextFloat() < 0.05f) {
+            int got = holder.getData(ModAttachments.DONGJUN_GOT);
+            if ((got & 1) == 0 && rand.nextFloat() < 0.05f) {
                 dropPlaceholder(level, player, Items.NETHERITE_SWORD, "离东（占位）");
+                holder.setData(ModAttachments.DONGJUN_GOT, got | 1); // 每人仅可得一次
             }
-            if (rand.nextFloat() < 0.01f) {
+            if ((got & 2) == 0 && rand.nextFloat() < 0.01f) {
                 dropPlaceholder(level, player, Items.BOW, "湮星（占位）");
+                holder.setData(ModAttachments.DONGJUN_GOT, got | 2); // 每人仅可得一次
             }
         }
     }
@@ -175,22 +190,18 @@ public final class DongjunAltarEvents {
         Block.popResource(level, player.blockPosition().above(), stack);
     }
 
-    /** 烈日熔金（累计 15 次后）：攻击防火敌人时使其着火（占位；穿透性火焰伤害待属性系统） */
+    /** 烈日熔金（累计 15 次后）：造成伤害时点燃目标（占位；穿透性火焰伤害待属性系统） */
     @SubscribeEvent
-    public static void onAttack(AttackEntityEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)) {
+    public static void onHurt(LivingDamageEvent.Pre event) {
+        if (!(event.getSource().getEntity() instanceof ServerPlayer player)) {
             return;
         }
-        if (!(event.getTarget() instanceof LivingEntity target)) {
-            return;
-        }
+        LivingEntity target = event.getEntity();
         net.neoforged.neoforge.attachment.IAttachmentHolder holder = player;
         if (holder.getData(ModAttachments.DONGJUN_COUNT) < 15) {
             return;
         }
-        if (target.fireImmune() || target.hasEffect(MobEffects.FIRE_RESISTANCE)) {
-            target.igniteForSeconds(5);
-        }
+        target.igniteForSeconds(5);
     }
 
     // ---------- 结构校验 ----------

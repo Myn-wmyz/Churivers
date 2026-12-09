@@ -80,6 +80,10 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> LAN_MAT = BLOCKS.registerSimpleBlock("lan_mat",
             BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_WOOL));
 
+    /** 山鬼供盘：挖铁矿石/铜矿石 0.5% 掉落（设计文档 5.3 章，交互见 ShanguiAltarEvents） */
+    public static final DeferredBlock<Block> SHANGUI_PLATE = BLOCKS.registerSimpleBlock("shangui_plate",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.CHISELED_STONE_BRICKS));
+
     /** 糯米作物：7 游戏日成熟，骨粉可催熟（4 个阶段），掉落见战利品表 */
     public static final DeferredBlock<RiceCropBlock> RICE_CROP = BLOCKS.registerBlock("rice_crop",
             RiceCropBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT));

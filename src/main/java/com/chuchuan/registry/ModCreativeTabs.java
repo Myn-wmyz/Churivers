@@ -79,11 +79,14 @@ public final class ModCreativeTabs {
                         // 配饰与乐器
                         output.accept(ModItems.PEIYU.get());
                         output.accept(ModItems.DONGXIAO.get());
-                        // 祭坛与材料（阶段2）
+                        // 祭坛与材料（阶段2/3）
                         output.accept(ModItems.LAN_MAT.get());
                         output.accept(ModBlocks.GUI_WOOD.get());
                         output.accept(ModBlocks.GUI_PLANKS.get());
                         output.accept(ModBlocks.HEBO_PLATE.get());
+                        // 东君祭结构（阶段3）
+                        output.accept(ModItems.JADE_BLOCK_ITEM.get());
+                        output.accept(ModItems.XIA_BLOCK_ITEM.get());
                     })
                     .build());
 }

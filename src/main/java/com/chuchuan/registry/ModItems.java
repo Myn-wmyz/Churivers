@@ -97,8 +97,12 @@ public final class ModItems {
             () -> new MobEffectInstance(MobEffects.REGENERATION, 2400, 4),
             () -> new MobEffectInstance(MobEffects.CONFUSION, 3000, 0));
 
-    /** 兰席：兰叶×3 编制（祭坛占位材料，设计文档 4/5 章） */
-    public static final DeferredItem<Item> LAN_MAT = ITEMS.registerSimpleItem("lan_mat");
+    /** 兰席：兰叶×3 编制（祭坛占位材料，设计文档 4/5 章；东君祭结构方块） */
+    public static final DeferredItem<BlockItem> LAN_MAT = ITEMS.registerSimpleBlockItem("lan_mat", ModBlocks.LAN_MAT, new Item.Properties());
+
+    /** 玉块 / 瑕块：东君祭结构材料（方块物品） */
+    public static final DeferredItem<BlockItem> JADE_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("jade_block", ModBlocks.JADE_BLOCK, new Item.Properties());
+    public static final DeferredItem<BlockItem> XIA_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("xia_block", ModBlocks.XIA_BLOCK, new Item.Properties());
 
     // ---------- 植物产物 ----------
     public static final DeferredItem<Item> LAN_LEAF = ITEMS.registerSimpleItem("lan_leaf");

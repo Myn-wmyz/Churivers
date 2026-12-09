@@ -69,6 +69,17 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> HEBO_PLATE = BLOCKS.registerSimpleBlock("hebo_plate",
             BlockBehaviour.Properties.ofFullCopy(Blocks.CHISELED_QUARTZ_BLOCK));
 
+    // ---------- 东君祭结构材料（设计文档 5.2 章，占位材质；玉石方块后续统一实装） ----------
+    /** 玉块 */
+    public static final DeferredBlock<Block> JADE_BLOCK = BLOCKS.registerSimpleBlock("jade_block",
+            BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.STONE));
+    /** 瑕块 */
+    public static final DeferredBlock<Block> XIA_BLOCK = BLOCKS.registerSimpleBlock("xia_block",
+            BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.STONE));
+    /** 兰席：阶段2原为纯物品，东君祭 6×6 结构需要可放置，转为方块 */
+    public static final DeferredBlock<Block> LAN_MAT = BLOCKS.registerSimpleBlock("lan_mat",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_WOOL));
+
     /** 糯米作物：7 游戏日成熟，骨粉可催熟（4 个阶段），掉落见战利品表 */
     public static final DeferredBlock<RiceCropBlock> RICE_CROP = BLOCKS.registerBlock("rice_crop",
             RiceCropBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT));

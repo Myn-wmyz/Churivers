@@ -29,4 +29,8 @@ public final class ModAttachments {
     public static final Supplier<AttachmentType<List<Integer>>> HEBO_DAILY = ATTACHMENTS.register("hebo_daily",
             () -> AttachmentType.builder(() -> (List<Integer>) new ArrayList<>(Collections.nCopies(9, 0)))
                     .serialize(Codec.INT.listOf()).build());
+
+    /** 东君祭累计次数（烈日熔金需 15 次；18 次后触发离东/湮星抽奖） */
+    public static final Supplier<AttachmentType<Integer>> DONGJUN_COUNT = ATTACHMENTS.register("dongjun_count",
+            () -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build());
 }

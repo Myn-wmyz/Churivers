@@ -54,5 +54,17 @@
  "item.chuchuan.lan_mat": "兰席",
  "block.chuchuan.gui_wood": "桂木",
  "block.chuchuan.gui_planks": "桂木板",
- "block.chuchuan.hebo_plate": "河伯供盘"
+ "block.chuchuan.hebo_plate": "河伯供盘",
+ "item.chuchuan.zhi_jiu.effect.empty": "旨酒",
+ "item.chuchuan.zhi_cu.effect.empty": "旨醋",
+ "item.chuchuan.hua_jiu.effect.empty": "花酒",
+ "item.chuchuan.hua_cu.effect.empty": "花醋",
+ "item.chuchuan.gui_jiu.effect.empty": "桂酒",
+ "item.chuchuan.gui_cu.effect.empty": "桂醋",
+ "item.chuchuan.gui_jiang.effect.empty": "桂浆",
+ "item.chuchuan.hua_jiang.effect.empty": "花浆",
+ "item.chuchuan.jiao_jiang.effect.empty": "椒浆",
+ "block.chuchuan.jade_block": "Block of Jade",
+ "block.chuchuan.xia_block": "Block of Flawed Jade",
+ "block.chuchuan.lan_mat": "Orchid Mat"
 }

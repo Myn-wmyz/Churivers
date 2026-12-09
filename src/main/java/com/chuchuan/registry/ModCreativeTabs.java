@@ -90,6 +90,12 @@ public final class ModCreativeTabs {
                         // 山鬼祭（阶段3）
                         output.accept(ModItems.SHANGUI_PLATE_ITEM.get());
                         output.accept(ModItems.SHANGUI_SHOES.get());
+                        // 国殇祭（阶段3）
+                        output.accept(ModItems.ZHONG_PO.get());
+                        output.accept(ModItems.YONG_PO.get());
+                        output.accept(ModItems.ZHUANG_PO.get());
+                        output.accept(ModItems.CHU_LING.get());
+                        output.accept(ModItems.CHU_GUAN.get());
                     })
                     .build());
 }

@@ -42,7 +42,8 @@ import static com.chuchuan.ChuchuanMod.MOD_ID;
 public final class ShanguiAltarEvents {
     private ShanguiAltarEvents() {}
 
-    private static final float PLATE_DROP_CHANCE = 0.005f; // 0.5%
+    /** 调试命令可调（/chuchuan shangui platedrop …） */
+    public static float plateDropChance = 0.005f; // 0.5%
     private static final int GIFT_DELAY = 20;              // 1 秒
     private static final int MILESTONE = 1000;             // 每 1000 次判定山屐
 
@@ -69,7 +70,7 @@ public final class ShanguiAltarEvents {
         if (level.isClientSide()) {
             return;
         }
-        if (level.getRandom().nextFloat() < PLATE_DROP_CHANCE) {
+        if (level.getRandom().nextFloat() < plateDropChance) {
             Block.popResource((ServerLevel) level, event.getPos(), new ItemStack(ModItems.SHANGUI_PLATE_ITEM.get()));
         }
     }

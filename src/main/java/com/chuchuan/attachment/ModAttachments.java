@@ -41,4 +41,8 @@ public final class ModAttachments {
     /** 山鬼祭累计次数（每满 1000 次触发山屐判定） */
     public static final Supplier<AttachmentType<Integer>> SHANGUI_COUNT = ATTACHMENTS.register("shangui_count",
             () -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build());
+
+    /** 国殇祭累计次数（闪避 +1%/次上限 10%；力量 +Ⅱ/次上限ⅩⅩ；15 次成就、20 次后抽奖） */
+    public static final Supplier<AttachmentType<Integer>> GUOSHANG_COUNT = ATTACHMENTS.register("guoshang_count",
+            () -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build());
 }

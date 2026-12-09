@@ -55,6 +55,12 @@ public final class DongjunAltarEvents {
     private static final long WINDOW_END = 3000;         // 上午 9 时
     private static final int EFFECT_TICKS = 1_728_000;   // 效果持续 24 游戏小时（类常驻占位）
 
+    /** 调试命令可调（/chuchuan dongjun artifact …）：离东/湮星单次祭祀掉落概率 */
+    public static float lidongChance = 0.05f;
+    public static float yanxingChance = 0.01f;
+    /** 防火敌人被点燃时附加的穿透伤害（占位，待属性系统） */
+    public static float fireBypassDamage = 4.0f;
+
     /** 结构符号：X=瑕块 J=玉块 L=兰席 G=萤石 F=烈焰类方块（岩浆块占位） */
     private static final char[][] PATTERN = {
             {'X', 'J', 'L', 'L', 'J', 'X'},
@@ -173,11 +179,11 @@ public final class DongjunAltarEvents {
         if (count >= 18) {
             ThreadLocalRandom rand = ThreadLocalRandom.current();
             int got = holder.getData(ModAttachments.DONGJUN_GOT);
-            if ((got & 1) == 0 && rand.nextFloat() < 0.05f) {
+            if ((got & 1) == 0 && rand.nextFloat() < lidongChance) {
                 dropPlaceholder(level, player, Items.NETHERITE_SWORD, "离东（占位）");
                 holder.setData(ModAttachments.DONGJUN_GOT, got | 1); // 每人仅可得一次
             }
-            if ((got & 2) == 0 && rand.nextFloat() < 0.01f) {
+            if ((got & 2) == 0 && rand.nextFloat() < yanxingChance) {
                 dropPlaceholder(level, player, Items.BOW, "湮星（占位）");
                 holder.setData(ModAttachments.DONGJUN_GOT, got | 2); // 每人仅可得一次
             }
@@ -190,7 +196,8 @@ public final class DongjunAltarEvents {
         Block.popResource(level, player.blockPosition().above(), stack);
     }
 
-    /** 烈日熔金（累计 15 次后）：造成伤害时点燃目标（占位；穿透性火焰伤害待属性系统） */
+    /** 烈日熔金（累计 15 次后）：造成伤害时点燃目标；防火敌人（凋零骷髅等）
+     *  额外受到穿透性火焰伤害（占位数值，待属性系统）。 */
     @SubscribeEvent
     public static void onHurt(LivingDamageEvent.Pre event) {
         if (!(event.getSource().getEntity() instanceof ServerPlayer player)) {
@@ -202,6 +209,10 @@ public final class DongjunAltarEvents {
             return;
         }
         target.igniteForSeconds(5);
+        if (target.fireImmune() || target.isInvulnerableTo(target.damageSources().inFire())) {
+            // 火系伤害源会被火抗完全格挡，这里用 generic 源穿透（占位实现）
+            target.hurt(target.damageSources().generic(), fireBypassDamage);
+        }
     }
 
     // ---------- 结构校验 ----------

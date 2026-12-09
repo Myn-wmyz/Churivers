@@ -37,6 +37,8 @@ public final class ModTriggers {
     public static final Supplier<SimpleChuTrigger> HEBO_SACRIFICE = TRIGGERS.register("hebo_sacrifice", SimpleChuTrigger::new);
     /** 累计完成 15 次东君祭（成就【烈日熔金】） */
     public static final Supplier<SimpleChuTrigger> DONGJUN_15 = TRIGGERS.register("dongjun_15", SimpleChuTrigger::new);
+    /** 累计完成 15 次国殇祭（成就【哀我国殇】） */
+    public static final Supplier<SimpleChuTrigger> GUOSHANG_15 = TRIGGERS.register("guoshang_15", SimpleChuTrigger::new);
 
     /** 通用代码触发器：条件全部由代码判定 */
     public static final class SimpleChuTrigger extends SimpleCriterionTrigger<SimpleChuTrigger.Instance> {

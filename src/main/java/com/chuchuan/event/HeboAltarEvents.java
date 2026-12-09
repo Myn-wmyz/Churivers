@@ -1,6 +1,7 @@
 package com.chuchuan.event;
 
 import com.chuchuan.advancement.ModTriggers;
+import com.chuchuan.attachment.ModAttachments;
 import com.chuchuan.registry.ModBlocks;
 import com.chuchuan.registry.ModItems;
 import net.minecraft.core.BlockPos;
@@ -35,6 +36,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
@@ -44,6 +46,7 @@ import static com.chuchuan.ChuchuanMod.MOD_ID;
  * 河伯祭（设计文档 5.1 章）。
  * 时辰：上午 11 时 ~ 下午 1 时（游戏内 5000~7000 tick，6:00 = 0 tick）。
  * 手持矿物块右击河伯供盘 → 供品沉入 → 5 秒后按矿种发放奖励。
+ * 每日每种矿物块最多祭祀 3 次（按玩家记录，跨存档持久化）。
  * TODO（后续阶段）：声望 +3 待声望系统实装；龙蛋全存档唯一待全局数据实装。
  */
 @EventBusSubscriber(modid = MOD_ID)
@@ -96,6 +99,22 @@ public final class HeboAltarEvents {
             player.sendSystemMessage(Component.literal("非河伯祭时辰（上午11时至下午1时），供盘沉寂。"));
             return;
         }
+        ServerPlayer serverPlayer = (ServerPlayer) player;
+        // 每日限祭：每种矿物块当日最多 3 次（Entity 实现 IAttachmentHolder 是 NeoForge 运行时补丁，需显式转型）
+        net.neoforged.neoforge.attachment.IAttachmentHolder holder = serverPlayer;
+        long day = level.getDayTime() / 24000L;
+        List<Integer> daily = new ArrayList<>(holder.getData(ModAttachments.HEBO_DAILY));
+        if (daily.get(0) != (int) (day % Integer.MAX_VALUE)) {
+            Collections.fill(daily, 0);
+            daily.set(0, (int) (day % Integer.MAX_VALUE));
+        }
+        int slot = mineral.ordinal() + 1;
+        if (daily.get(slot) >= 3) {
+            player.sendSystemMessage(Component.literal("河伯今日已饱，此种供品明日再献。"));
+            return;
+        }
+        daily.set(slot, daily.get(slot) + 1);
+        holder.setData(ModAttachments.HEBO_DAILY, daily);
         held.shrink(1);
         PENDING.add(new Sacrifice((ServerLevel) level, event.getPos().immutable(), RITUAL_TICKS, mineral));
         level.playSound(null, event.getPos(), SoundEvents.BUBBLE_COLUMN_BUBBLE_POP, SoundSource.BLOCKS, 1.0f, 0.6f);

@@ -1,13 +1,18 @@
 package com.chuchuan.registry;
 
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.PotionItem;
+import net.minecraft.world.item.alchemy.PotionContents;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.List;
+import java.util.Optional;
 import java.util.function.Supplier;
 
 import static com.chuchuan.ChuchuanMod.MOD_ID;
@@ -56,14 +61,14 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> GUI_PLANKS_ITEM = ITEMS.registerSimpleBlockItem("gui_planks", ModBlocks.GUI_PLANKS, new Item.Properties());
     public static final DeferredItem<BlockItem> HEBO_PLATE_ITEM = ITEMS.registerSimpleBlockItem("hebo_plate", ModBlocks.HEBO_PLATE, new Item.Properties());
 
-    // ---------- 酿造饮品（设计文档 6.2 章，时长单位 tick；60min=72000 6min=7200 180s=3600 15s=300 120s=2400 150s=3000） ----------
-    /** 旨酒：伤害吸收Ⅳ 60 分钟 + 反胃 15 秒 */
+    // ---------- 酿造饮品（设计文档 6.2 章；药水形态：不受饱食度限制，饮毕返还玻璃瓶） ----------
+    /** 旨酒：抗性提升Ⅳ 60 分钟 + 反胃 15 秒 */
     public static final DeferredItem<Item> ZHI_JIU = drink("zhi_jiu",
-            () -> new MobEffectInstance(MobEffects.ABSORPTION, 72000, 3),
+            () -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 72000, 3),
             () -> new MobEffectInstance(MobEffects.CONFUSION, 300, 0));
-    /** 旨醋：伤害吸收Ⅲ 6 分钟 + 饥饿 6 分钟 */
+    /** 旨醋：抗性提升Ⅲ 6 分钟 + 饥饿 6 分钟 */
     public static final DeferredItem<Item> ZHI_CU = drink("zhi_cu",
-            () -> new MobEffectInstance(MobEffects.ABSORPTION, 7200, 2),
+            () -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 7200, 2),
             () -> new MobEffectInstance(MobEffects.HUNGER, 7200, 0));
     /** 花酒：夜视Ⅰ 60 分钟 + 反胃 15 秒 */
     public static final DeferredItem<Item> HUA_JIU = drink("hua_jiu",
@@ -157,12 +162,16 @@ public final class ModItems {
     public static final DeferredItem<Item> PEIYU = ITEMS.registerSimpleItem("peiyu");
     public static final DeferredItem<Item> DONGXIAO = ITEMS.registerSimpleItem("dongxiao");
 
-    /** 饮品注册辅助：可食用的饮品（占位：食用动画代替饮用动画） */
+    /** 饮品注册辅助：药水形态（饮用动画、饱食度满也可用、饮毕返还玻璃瓶）。
+     *  效果写入默认 POTION_CONTENTS 组件，tooltip 自动显示。 */
     private static DeferredItem<Item> drink(String name, Supplier<MobEffectInstance>... effects) {
-        FoodProperties.Builder food = new FoodProperties.Builder().nutrition(1).saturationModifier(0.1f);
-        for (Supplier<MobEffectInstance> effect : effects) {
-            food.effect(effect, 1.0f);
-        }
-        return ITEMS.register(name, () -> new Item(new Item.Properties().food(food.build())));
+        return ITEMS.register(name, () -> {
+            List<MobEffectInstance> list = new java.util.ArrayList<>();
+            for (Supplier<MobEffectInstance> effect : effects) {
+                list.add(effect.get());
+            }
+            return new PotionItem(new Item.Properties().component(DataComponents.POTION_CONTENTS,
+                    new PotionContents(Optional.empty(), Optional.empty(), list)));
+        });
     }
 }

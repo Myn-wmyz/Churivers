@@ -5,6 +5,9 @@ import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.function.Supplier;
 
 import static com.chuchuan.ChuchuanMod.MOD_ID;
@@ -21,4 +24,9 @@ public final class ModAttachments {
     /** 饮醋计数（成就【酿醋坛坛香】：累计 10 瓶） */
     public static final Supplier<AttachmentType<Integer>> VINEGAR_COUNT = ATTACHMENTS.register("vinegar_count",
             () -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build());
+
+    /** 河伯祭每日计数：[0]=记录的游戏日，[1..8]=八种矿物块当日的已祭次数（每日每矿种上限 3 次） */
+    public static final Supplier<AttachmentType<List<Integer>>> HEBO_DAILY = ATTACHMENTS.register("hebo_daily",
+            () -> AttachmentType.builder(() -> (List<Integer>) new ArrayList<>(Collections.nCopies(9, 0)))
+                    .serialize(Codec.INT.listOf()).build());
 }

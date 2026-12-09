@@ -53,7 +53,7 @@ public final class DongjunAltarEvents {
 
     private static final long WINDOW_START = 1000;       // 上午 7 时
     private static final long WINDOW_END = 3000;         // 上午 9 时
-    private static final int EFFECT_TICKS = 1_728_000;   // 效果持续 24 游戏小时（类常驻占位）
+    public static final int EFFECT_TICKS = 1_728_000;    // 效果持续 24 游戏小时（类常驻占位）
 
     /** 调试命令可调（/chuchuan dongjun artifact …）：离东/湮星单次祭祀掉落概率 */
     public static float lidongChance = 0.05f;

@@ -42,7 +42,7 @@ public final class GuoshangAltarEvents {
 
     private static final long WINDOW_START = 11000;      // 下午 5 时
     private static final long WINDOW_END = 13000;        // 下午 7 时
-    private static final int EFFECT_TICKS = 1_728_000;   // 24 游戏小时
+    public static final int EFFECT_TICKS = 1_728_000;    // 24 游戏小时
 
     /** 调试命令预留：楚令/楚冠概率 */
     public static float chulingChance = 0.30f;

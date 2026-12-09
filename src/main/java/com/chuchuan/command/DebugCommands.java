@@ -2,6 +2,7 @@ package com.chuchuan.command;
 
 import com.chuchuan.attachment.ModAttachments;
 import com.chuchuan.event.DongjunAltarEvents;
+import com.chuchuan.event.GuoshangAltarEvents;
 import com.chuchuan.event.ShanguiAltarEvents;
 import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -11,6 +12,8 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -24,8 +27,8 @@ import static com.chuchuan.ChuchuanMod.MOD_ID;
 /**
  * 调试命令（/chuchuan …，需要权限等级 2，即开启作弊的单人/OP）：
  * - dongjun artifact <lidong|yanxing> <0~1>   调东君祭神器概率
- * - dongjun count <n>                         设自己的东君祭累计次数
- * - guoshang count <n>                        设自己的国殇祭累计次数
+ * - dongjun count <n>                         设自己的东君祭累计次数，并施加对应档位效果
+ * - guoshang count <n>                        设自己的国殇祭累计次数，并施加对应档位力量
  * - shangui count <n>                         设自己的山鬼祭累计次数
  * - shangui platedrop <0~1>                   调供盘掉率
  * - hebo reset                                清空自己的河伯祭每日计数
@@ -99,11 +102,20 @@ public final class DebugCommands {
         }
         net.neoforged.neoforge.attachment.IAttachmentHolder holder = player;
         switch (which) {
-            case "dongjun" -> holder.setData(ModAttachments.DONGJUN_COUNT, n);
-            case "guoshang" -> holder.setData(ModAttachments.GUOSHANG_COUNT, n);
+            case "dongjun" -> {
+                holder.setData(ModAttachments.DONGJUN_COUNT, n);
+                // 同步施加对应档位的祭坛效果（与祭祀一致），方便直接测试
+                player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, DongjunAltarEvents.EFFECT_TICKS, 0));
+                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, DongjunAltarEvents.EFFECT_TICKS, Math.min(n, 4) - 1));
+                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, DongjunAltarEvents.EFFECT_TICKS, Math.min(n, 7) - 1));
+            }
+            case "guoshang" -> {
+                holder.setData(ModAttachments.GUOSHANG_COUNT, n);
+                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, GuoshangAltarEvents.EFFECT_TICKS, Math.min(n * 2, 20) - 1));
+            }
             case "shangui" -> holder.setData(ModAttachments.SHANGUI_COUNT, n);
         }
-        source.sendSystemMessage(Component.literal(which + " 累计次数已设为 " + n));
+        source.sendSystemMessage(Component.literal(which + " 累计次数已设为 " + n + (which.equals("shangui") ? "" : "，并已施加对应效果")));
         return 1;
     }
 

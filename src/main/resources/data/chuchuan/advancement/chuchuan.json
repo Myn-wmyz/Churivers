@@ -1,1 +1,1 @@
-{"criteria":{"x":{"trigger":"minecraft:impossible"}},"display":{"icon":{"id":"chuchuan:qu"},"title":"楚川","description":"惟楚有才，于斯为圣。","frame":"task","show_toast":false,"announce_to_chat":false,"background":"minecraft:textures/gui/advancements/backgrounds/adventure.png"}}
+{"criteria":{"x":{"trigger":"minecraft:tick"}},"display":{"icon":{"id":"chuchuan:qu"},"title":"楚川","description":"惟楚有才，于斯为圣。","frame":"task","show_toast":false,"announce_to_chat":false,"background":"minecraft:textures/gui/advancements/backgrounds/adventure.png"}}

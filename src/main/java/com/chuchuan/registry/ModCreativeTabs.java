@@ -96,6 +96,8 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.ZHUANG_PO.get());
                         output.accept(ModItems.CHU_LING.get());
                         output.accept(ModItems.CHU_GUAN.get());
+                        // 司命祭（阶段3）
+                        output.accept(ModItems.CHAN_YU_PLATE_ITEM.get());
                     })
                     .build());
 }

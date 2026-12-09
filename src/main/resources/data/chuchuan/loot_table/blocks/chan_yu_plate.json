@@ -1,0 +1,1 @@
+{"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "chuchuan:chan_yu_plate"}]}], "random_sequence": "chuchuan:blocks/chan_yu_plate"}

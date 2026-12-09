@@ -1,0 +1,1 @@
+{"criteria":{"x":{"trigger":"chuchuan:siming_4_right"}},"display":{"icon":{"id":"chuchuan:ming_jade"},"title":"大祭灵巫","description":"司命祭连续四次合口味","frame":"challenge","show_toast":true,"announce_to_chat":true},"parent":"chuchuan:chuchuan"}

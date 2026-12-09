@@ -58,6 +58,11 @@ public final class DebugCommands {
                                 .then(Commands.argument("n", IntegerArgumentType.integer(0))
                                         .executes(ctx -> setOwnCount(ctx.getSource(),
                                                 IntegerArgumentType.getInteger(ctx, "n"), "guoshang")))))
+                .then(Commands.literal("siming")
+                        .then(Commands.literal("streak")
+                                .then(Commands.argument("n", IntegerArgumentType.integer(-4, 4))
+                                        .executes(ctx -> setSimingStreak(ctx.getSource(),
+                                                IntegerArgumentType.getInteger(ctx, "n"))))))
                 .then(Commands.literal("shangui")
                         .then(Commands.literal("count")
                                 .then(Commands.argument("n", IntegerArgumentType.integer(0))
@@ -74,6 +79,18 @@ public final class DebugCommands {
                 .then(Commands.literal("hebo")
                         .then(Commands.literal("reset")
                                 .executes(ctx -> resetHebo(ctx.getSource())))));
+    }
+
+    private static int setSimingStreak(CommandSourceStack source, int n) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null) {
+            source.sendSystemMessage(Component.literal("该命令只能由玩家执行"));
+            return 0;
+        }
+        net.neoforged.neoforge.attachment.IAttachmentHolder holder = player;
+        holder.setData(ModAttachments.SIMING_STREAK, n);
+        source.sendSystemMessage(Component.literal("司命连对/连错计数已设为 " + n));
+        return 1;
     }
 
     private static int setArtifactChance(CommandSourceStack source, String which, float chance) {
@@ -112,10 +129,13 @@ public final class DebugCommands {
             case "guoshang" -> {
                 holder.setData(ModAttachments.GUOSHANG_COUNT, n);
                 player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, GuoshangAltarEvents.EFFECT_TICKS, Math.min(n * 2, 20) - 1));
+                source.sendSystemMessage(Component.literal("guoshang 累计次数已设为 " + n
+                        + "，力量" + GuoshangAltarEvents.roman(Math.min(n * 2, 20)) + "已施加（效果图标在Ⅹ级以上不显示等级）"));
+                return 1;
             }
             case "shangui" -> holder.setData(ModAttachments.SHANGUI_COUNT, n);
         }
-        source.sendSystemMessage(Component.literal(which + " 累计次数已设为 " + n + (which.equals("shangui") ? "" : "，并已施加对应效果")));
+        source.sendSystemMessage(Component.literal(which + " 累计次数已设为 " + n + "，并已施加对应效果"));
         return 1;
     }
 

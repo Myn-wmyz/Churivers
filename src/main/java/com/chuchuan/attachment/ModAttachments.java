@@ -45,4 +45,12 @@ public final class ModAttachments {
     /** 国殇祭累计次数（闪避 +1%/次上限 10%；力量 +Ⅱ/次上限ⅩⅩ；15 次成就、20 次后抽奖） */
     public static final Supplier<AttachmentType<Integer>> GUOSHANG_COUNT = ATTACHMENTS.register("guoshang_count",
             () -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build());
+
+    /** 国殇祭上次祭祀的满月日序号（每个满月日限祭一次） */
+    public static final Supplier<AttachmentType<Integer>> GUOSHANG_DAY = ATTACHMENTS.register("guoshang_day",
+            () -> AttachmentType.builder(() -> -1).serialize(Codec.INT).build());
+
+    /** 司命祭连对/连错计数（正=连对，负=连错；±4 各得一个成就） */
+    public static final Supplier<AttachmentType<Integer>> SIMING_STREAK = ATTACHMENTS.register("siming_streak",
+            () -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build());
 }

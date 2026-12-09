@@ -39,6 +39,9 @@ public final class ModTriggers {
     public static final Supplier<SimpleChuTrigger> DONGJUN_15 = TRIGGERS.register("dongjun_15", SimpleChuTrigger::new);
     /** 累计完成 15 次国殇祭（成就【哀我国殇】） */
     public static final Supplier<SimpleChuTrigger> GUOSHANG_15 = TRIGGERS.register("guoshang_15", SimpleChuTrigger::new);
+    /** 司命祭连续 4 次合口味（成就【大祭灵巫】）/ 连续 4 次不合（成就【大寄零巫】） */
+    public static final Supplier<SimpleChuTrigger> SIMING_4_RIGHT = TRIGGERS.register("siming_4_right", SimpleChuTrigger::new);
+    public static final Supplier<SimpleChuTrigger> SIMING_4_WRONG = TRIGGERS.register("siming_4_wrong", SimpleChuTrigger::new);
 
     /** 通用代码触发器：条件全部由代码判定 */
     public static final class SimpleChuTrigger extends SimpleCriterionTrigger<SimpleChuTrigger.Instance> {

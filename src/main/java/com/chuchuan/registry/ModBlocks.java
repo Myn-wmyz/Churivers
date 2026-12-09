@@ -84,6 +84,10 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> SHANGUI_PLATE = BLOCKS.registerSimpleBlock("shangui_plate",
             BlockBehaviour.Properties.ofFullCopy(Blocks.CHISELED_STONE_BRICKS));
 
+    /** 禅玉盘：司命祭祭坛（设计文档 5.5 章；玉×4+竹板×2+钻石×1+兰×1+金锭×1 合成） */
+    public static final DeferredBlock<Block> CHAN_YU_PLATE = BLOCKS.registerSimpleBlock("chan_yu_plate",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_STONE));
+
     /** 糯米作物：7 游戏日成熟，骨粉可催熟（4 个阶段），掉落见战利品表 */
     public static final DeferredBlock<RiceCropBlock> RICE_CROP = BLOCKS.registerBlock("rice_crop",
             RiceCropBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT));

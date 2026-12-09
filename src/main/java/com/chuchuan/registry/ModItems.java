@@ -108,6 +108,9 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> SHANGUI_PLATE_ITEM = ITEMS.registerSimpleBlockItem("shangui_plate", ModBlocks.SHANGUI_PLATE, new Item.Properties());
     public static final DeferredItem<Item> SHANGUI_SHOES = ITEMS.registerSimpleItem("shangui_shoes");
 
+    /** 禅玉盘：司命祭祭坛方块物品（5.5 章） */
+    public static final DeferredItem<BlockItem> CHAN_YU_PLATE_ITEM = ITEMS.registerSimpleBlockItem("chan_yu_plate", ModBlocks.CHAN_YU_PLATE, new Item.Properties());
+
     /** 国殇祭产物（5.4 章）：三魄、楚令、楚冠（均为占位物品） */
     public static final DeferredItem<Item> ZHONG_PO = ITEMS.registerSimpleItem("zhong_po");
     public static final DeferredItem<Item> YONG_PO = ITEMS.registerSimpleItem("yong_po");

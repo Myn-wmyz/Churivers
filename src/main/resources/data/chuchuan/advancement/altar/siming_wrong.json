@@ -1,0 +1,1 @@
+{"criteria":{"x":{"trigger":"chuchuan:siming_4_wrong"}},"display":{"icon":{"id":"minecraft:poisonous_potato"},"title":"大寄零巫","description":"司命祭连续四次不合口味","frame":"challenge","show_toast":true,"announce_to_chat":true},"parent":"chuchuan:chuchuan"}

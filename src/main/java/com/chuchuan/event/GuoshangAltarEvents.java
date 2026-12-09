@@ -82,7 +82,14 @@ public final class GuoshangAltarEvents {
             player.sendSystemMessage(Component.literal("非国殇祭时辰（满月日下午5时至7时）。"));
             return;
         }
-        performRitual((ServerLevel) level, (ServerPlayer) player);
+        ServerPlayer serverPlayer = (ServerPlayer) player;
+        net.neoforged.neoforge.attachment.IAttachmentHolder holder = serverPlayer;
+        if (holder.getData(ModAttachments.GUOSHANG_DAY) == (int) (day % Integer.MAX_VALUE)) {
+            player.sendSystemMessage(Component.literal("今宵已祭，英灵安息，待下个满月再会。"));
+            return;
+        }
+        holder.setData(ModAttachments.GUOSHANG_DAY, (int) (day % Integer.MAX_VALUE));
+        performRitual((ServerLevel) level, serverPlayer);
     }
 
     /** 校验：clicked 是否处于一条 玉-兰-兰-玉 直线上（X/Z 轴，两个方向） */
@@ -137,7 +144,19 @@ public final class GuoshangAltarEvents {
             }
         }
         level.playSound(null, player.blockPosition(), SoundEvents.RAID_HORN.value(), SoundSource.BLOCKS, 1.0f, 0.9f);
-        player.sendSystemMessage(Component.literal("国殇英灵受祭。（累计 " + count + " 次，闪避 " + Math.min(count, 10) + "%）"));
+        int lv = Math.min(count * 2, 20);
+        player.sendSystemMessage(Component.literal("国殇英灵受祭。（累计 " + count + " 次，闪避 " + Math.min(count, 10)
+                + "%，力量" + roman(lv) + "）"));
+    }
+
+    /** 罗马数字（Ⅰ~ⅩⅩ），用于消息中显示等级——原版效果图标在 Ⅹ 级以上不渲染等级数字 */
+    public static String roman(int n) {
+        String[] units = {"", "Ⅰ", "Ⅱ", "Ⅲ", "Ⅳ", "Ⅴ", "Ⅵ", "Ⅶ", "Ⅷ", "Ⅸ"};
+        String[] tens = {"", "Ⅹ", "ⅩⅩ", "ⅩⅩⅩ", "ⅩL", "L"};
+        if (n <= 0) return "0";
+        if (n < 10) return units[n];
+        if (n < 60) return tens[n / 10] + units[n % 10];
+        return String.valueOf(n);
     }
 
     /** 闪避（占位实现）：受击前按 1%/次（上限 10%）概率将伤害归零 */

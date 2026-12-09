@@ -87,7 +87,12 @@ public final class DongjunAltarEvents {
             return; // 必须空手起祭；非空手不拦截，允许正常放置/交互
         }
         if (!matchesAny(level, clicked)) {
-            return; // 不属于任何合法 6×6 东君祭结构：不拦截
+            // 不属于任何合法 6×6 东君祭结构：不拦截，但给出提示避免玩家误以为没反应
+            if (!level.isClientSide()) {
+                event.getEntity().sendSystemMessage(Component.literal(
+                        "此处兰席未构成东君祭坛（6×6 结构不符）。提示：萤石为「┌」形（第2行三格＋第2列三格），岩浆块为「┘」形（第5列四格＋第5行三格）。"));
+            }
+            return;
         }
         event.setCanceled(true);
         if (level.isClientSide()) {

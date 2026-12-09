@@ -53,4 +53,10 @@ public final class ModAttachments {
     /** 司命祭连对/连错计数（正=连对，负=连错；±4 各得一个成就） */
     public static final Supplier<AttachmentType<Integer>> SIMING_STREAK = ATTACHMENTS.register("siming_streak",
             () -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build());
+
+    /** 上皇祭累计次数（10 次后开启上皇璧/太一之剑抽奖）与上次祭祀的满月日（每满月日限一次） */
+    public static final Supplier<AttachmentType<Integer>> SHANGHUANG_COUNT = ATTACHMENTS.register("shanghuang_count",
+            () -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build());
+    public static final Supplier<AttachmentType<Integer>> SHANGHUANG_DAY = ATTACHMENTS.register("shanghuang_day",
+            () -> AttachmentType.builder(() -> -1).serialize(Codec.INT).build());
 }

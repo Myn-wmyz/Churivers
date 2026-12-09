@@ -111,6 +111,11 @@ public final class ModItems {
     /** 禅玉盘：司命祭祭坛方块物品（5.5 章） */
     public static final DeferredItem<BlockItem> CHAN_YU_PLATE_ITEM = ITEMS.registerSimpleBlockItem("chan_yu_plate", ModBlocks.CHAN_YU_PLATE, new Item.Properties());
 
+    /** 上皇祭相关（5.6 章，均为占位物品；祭剑真身见设计文档 7.2） */
+    public static final DeferredItem<Item> SHANGHUANG_SWORD = ITEMS.registerSimpleItem("shanghuang_sword");
+    public static final DeferredItem<Item> SHANGHUANG_BI = ITEMS.registerSimpleItem("shanghuang_bi");
+    public static final DeferredItem<Item> TAIYI_SWORD = ITEMS.registerSimpleItem("taiyi_sword");
+
     /** 国殇祭产物（5.4 章）：三魄、楚令、楚冠（均为占位物品） */
     public static final DeferredItem<Item> ZHONG_PO = ITEMS.registerSimpleItem("zhong_po");
     public static final DeferredItem<Item> YONG_PO = ITEMS.registerSimpleItem("yong_po");

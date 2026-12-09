@@ -98,6 +98,10 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.CHU_GUAN.get());
                         // 司命祭（阶段3）
                         output.accept(ModItems.CHAN_YU_PLATE_ITEM.get());
+                        // 上皇祭（阶段3）
+                        output.accept(ModItems.SHANGHUANG_SWORD.get());
+                        output.accept(ModItems.SHANGHUANG_BI.get());
+                        output.accept(ModItems.TAIYI_SWORD.get());
                     })
                     .build());
 }

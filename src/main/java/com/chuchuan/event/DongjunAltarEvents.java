@@ -111,7 +111,9 @@ public final class DongjunAltarEvents {
         performRitual((ServerLevel) level, (ServerPlayer) player);
     }
 
-    /** 祭品：兰1=牛肉、兰2=羊肉、兰3=猪肉、兰4=桂酒（各消耗 1） */
+    /** 祭品：兰1=牛肉、兰2=羊肉、兰3=猪肉、兰4=桂酒（各消耗 1）。
+     *  注意：Inventory.clearOrCountMatchingItems 的 Container 参数不可传 null
+     *  （其实现会直接解引用，且语义是"移入容器"而非删除），故手动缩容。 */
     private static boolean consumeOfferings(Player player) {
         Item[] offerings = {Items.BEEF, Items.MUTTON, Items.PORKCHOP, ModItems.GUI_JIU.get()};
         for (Item item : offerings) {
@@ -120,9 +122,22 @@ public final class DongjunAltarEvents {
             }
         }
         for (Item item : offerings) {
-            player.getInventory().clearOrCountMatchingItems(stack -> stack.is(item), 1, null);
+            consumeOne(player, item);
         }
         return true;
+    }
+
+    private static void consumeOne(Player player, Item item) {
+        var inventory = player.getInventory();
+        for (ItemStack stack : inventory.items) {
+            if (stack.is(item)) {
+                stack.shrink(1);
+                return;
+            }
+        }
+        if (inventory.offhand.get(0).is(item)) {
+            inventory.offhand.get(0).shrink(1);
+        }
     }
 
     private static void performRitual(ServerLevel level, ServerPlayer player) {
